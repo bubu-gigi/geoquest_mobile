@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "626467802708",
+    "project_id": "geoquest-bdcf3",
+    "storage_bucket": "geoquest-bdcf3.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:626467802708:android:dca8cc7eadb29333b9a7c1",
+        "android_client_info": {
+          "package_name": "com.sapienza.geoquest"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD9UqTXvGTBk7XVV1NjobD1-K3fQih4hmU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
