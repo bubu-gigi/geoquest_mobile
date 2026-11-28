@@ -13,7 +13,6 @@ import androidx.compose.material.icons.filled.DirectionsRun
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -23,6 +22,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.sapienza.geoquest.domain.model.Mission
+import com.sapienza.geoquest.ui.canvas.MissionProgressCanvas
 
 @Composable
 fun MovementMissionContent(
@@ -30,27 +30,16 @@ fun MovementMissionContent(
     steps: Int,
     onBack: () -> Unit
 ) {
+    val goal = mission.targetValue ?: 1
 
-    val goal =
-        mission.targetValue ?: 1
-
-    val progress =
-        (steps.toFloat() / goal.toFloat())
-            .coerceIn(0f, 1f)
-
-    val remaining =
-        (goal - steps)
-            .coerceAtLeast(0)
+    val remaining = (goal - steps).coerceAtLeast(0)
 
     Column(
         modifier = Modifier
             .fillMaxSize()
             .padding(horizontal = 24.dp)
     ) {
-
-        Spacer(
-            modifier = Modifier.height(12.dp)
-        )
+        Spacer(modifier = Modifier.height(12.dp))
 
         Text(
             text = mission.title,
@@ -58,30 +47,23 @@ fun MovementMissionContent(
             fontWeight = FontWeight.Bold
         )
 
-        Spacer(
-            modifier = Modifier.height(6.dp)
-        )
+        Spacer(modifier = Modifier.height(6.dp))
 
         Text(
             text = mission.description,
             style = MaterialTheme.typography.bodyLarge,
-            color = MaterialTheme.colorScheme.onBackground.copy(
-                alpha = 0.65f
-            )
+            color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.65f)
         )
 
-        Spacer(
-            modifier = Modifier.height(28.dp)
-        )
+        Spacer(modifier = Modifier.height(28.dp))
 
         Surface(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(280.dp),
+                .height(340.dp),
             shape = RoundedCornerShape(28.dp),
             color = MaterialTheme.colorScheme.primaryContainer
         ) {
-
             Column(
                 modifier = Modifier
                     .fillMaxSize()
@@ -89,74 +71,44 @@ fun MovementMissionContent(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.Center
             ) {
-
                 Icon(
-                    imageVector =
-                        Icons.Default.DirectionsRun,
+                    imageVector = Icons.Default.DirectionsRun,
                     contentDescription = null,
-                    modifier = Modifier.height(52.dp),
-                    tint =
-                        MaterialTheme.colorScheme.primary
+                    modifier = Modifier.height(40.dp),
+                    tint = MaterialTheme.colorScheme.primary
                 )
 
-                Spacer(
-                    modifier = Modifier.height(16.dp)
-                )
+                Spacer(modifier = Modifier.height(12.dp))
 
                 Text(
                     text = "$steps / $goal",
-                    style =
-                        MaterialTheme.typography.displaySmall,
+                    style = MaterialTheme.typography.displaySmall,
                     fontWeight = FontWeight.Bold,
-                    color =
-                        MaterialTheme.colorScheme.primary
+                    color = MaterialTheme.colorScheme.primary
                 )
 
-                Spacer(
-                    modifier = Modifier.height(4.dp)
+                Spacer(modifier = Modifier.height(16.dp))
+
+                MissionProgressCanvas(
+                    totalSteps = goal,
+                    completedSteps = steps
                 )
 
-                Text(
-                    text = "STEPS",
-                    style =
-                        MaterialTheme.typography.labelLarge,
-                    fontWeight = FontWeight.Bold
-                )
-
-                Spacer(
-                    modifier = Modifier.height(20.dp)
-                )
-
-                LinearProgressIndicator(
-                    progress = { progress },
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(10.dp),
-                    trackColor =
-                        MaterialTheme.colorScheme.surface
-                )
-
-                Spacer(
-                    modifier = Modifier.height(12.dp)
-                )
+                Spacer(modifier = Modifier.height(12.dp))
 
                 Text(
-                    text =
-                        if (steps >= goal) {
-                            "MISSION COMPLETE"
-                        } else {
-                            "$remaining steps remaining"
-                        },
-                    style =
-                        MaterialTheme.typography.bodyMedium,
+                    text = if (steps >= goal) {
+                        "MISSION COMPLETE"
+                    } else {
+                        "$remaining steps remaining"
+                    },
+                    style = MaterialTheme.typography.bodyMedium,
                     fontWeight = FontWeight.Bold
                 )
             }
         }
 
-        Spacer(
-            modifier = Modifier.weight(1f)
-        )
+        Spacer(modifier = Modifier.weight(1f))
 
         Button(
             onClick = onBack,
@@ -165,10 +117,8 @@ fun MovementMissionContent(
                 .height(52.dp),
             shape = RoundedCornerShape(18.dp),
             colors = ButtonDefaults.buttonColors(
-                containerColor =
-                    MaterialTheme.colorScheme.surfaceVariant,
-                contentColor =
-                    MaterialTheme.colorScheme.onSurfaceVariant
+                containerColor = MaterialTheme.colorScheme.surfaceVariant,
+                contentColor = MaterialTheme.colorScheme.onSurfaceVariant
             )
         ) {
             Text(
@@ -177,8 +127,6 @@ fun MovementMissionContent(
             )
         }
 
-        Spacer(
-            modifier = Modifier.height(24.dp)
-        )
+        Spacer(modifier = Modifier.height(24.dp))
     }
 }

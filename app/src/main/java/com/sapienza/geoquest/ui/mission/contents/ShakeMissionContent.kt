@@ -12,7 +12,6 @@ import androidx.compose.material.icons.filled.Vibration
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -21,6 +20,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.sapienza.geoquest.domain.model.Mission
+import com.sapienza.geoquest.ui.canvas.MotionGauge
 
 @Composable
 fun ShakeMissionContent(
@@ -28,27 +28,20 @@ fun ShakeMissionContent(
     shakes: Int,
     onBack: () -> Unit
 ) {
-
-    val goal =
-        mission.targetValue ?: 1
+    val goal = mission.targetValue ?: 1
 
     val progress =
-        (shakes.toFloat() / goal.toFloat())
-            .coerceIn(0f, 1f)
+        (shakes.toFloat() / goal.toFloat()).coerceIn(0f, 1f)
 
     val remaining =
-        (goal - shakes)
-            .coerceAtLeast(0)
+        (goal - shakes).coerceAtLeast(0)
 
     Column(
         modifier = Modifier
             .fillMaxSize()
             .padding(horizontal = 24.dp)
     ) {
-
-        Spacer(
-            modifier = Modifier.height(12.dp)
-        )
+        Spacer(modifier = Modifier.height(12.dp))
 
         Text(
             text = mission.title,
@@ -56,40 +49,31 @@ fun ShakeMissionContent(
             fontWeight = FontWeight.Bold
         )
 
-        Spacer(
-            modifier = Modifier.height(6.dp)
-        )
+        Spacer(modifier = Modifier.height(6.dp))
 
         Text(
             text = mission.description,
             style = MaterialTheme.typography.bodyLarge,
-            color = MaterialTheme.colorScheme.onBackground.copy(
-                alpha = 0.65f
-            )
+            color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.65f)
         )
 
-        Spacer(
-            modifier = Modifier.height(28.dp)
-        )
+        Spacer(modifier = Modifier.height(28.dp))
 
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(260.dp),
+                .height(300.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center
         ) {
-
             Icon(
                 imageVector = Icons.Default.Vibration,
                 contentDescription = null,
-                modifier = Modifier.height(52.dp),
+                modifier = Modifier.height(40.dp),
                 tint = MaterialTheme.colorScheme.primary
             )
 
-            Spacer(
-                modifier = Modifier.height(16.dp)
-            )
+            Spacer(modifier = Modifier.height(12.dp))
 
             Text(
                 text = "$shakes / $goal",
@@ -98,46 +82,27 @@ fun ShakeMissionContent(
                 color = MaterialTheme.colorScheme.primary
             )
 
-            Spacer(
-                modifier = Modifier.height(4.dp)
+            Spacer(modifier = Modifier.height(20.dp))
+
+            MotionGauge(
+                shakeIntensity = progress,
+                thresholdReached = shakes >= goal
             )
+
+            Spacer(modifier = Modifier.height(12.dp))
 
             Text(
-                text = "SHAKES",
-                style = MaterialTheme.typography.labelLarge,
-                fontWeight = FontWeight.Bold
-            )
-
-            Spacer(
-                modifier = Modifier.height(20.dp)
-            )
-
-            LinearProgressIndicator(
-                progress = { progress },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(10.dp)
-            )
-
-            Spacer(
-                modifier = Modifier.height(12.dp)
-            )
-
-            Text(
-                text =
-                    if (shakes >= goal) {
-                        "MISSION COMPLETE"
-                    } else {
-                        "$remaining shakes remaining"
-                    },
+                text = if (shakes >= goal) {
+                    "MISSION COMPLETE"
+                } else {
+                    "$remaining shakes remaining"
+                },
                 style = MaterialTheme.typography.bodyMedium,
                 fontWeight = FontWeight.Bold
             )
         }
 
-        Spacer(
-            modifier = Modifier.weight(1f)
-        )
+        Spacer(modifier = Modifier.weight(1f))
 
         Button(
             onClick = onBack,
@@ -146,10 +111,8 @@ fun ShakeMissionContent(
                 .height(52.dp),
             shape = androidx.compose.foundation.shape.RoundedCornerShape(18.dp),
             colors = ButtonDefaults.buttonColors(
-                containerColor =
-                    MaterialTheme.colorScheme.surfaceVariant,
-                contentColor =
-                    MaterialTheme.colorScheme.onSurfaceVariant
+                containerColor = MaterialTheme.colorScheme.surfaceVariant,
+                contentColor = MaterialTheme.colorScheme.onSurfaceVariant
             )
         ) {
             Text(
@@ -158,8 +121,6 @@ fun ShakeMissionContent(
             )
         }
 
-        Spacer(
-            modifier = Modifier.height(24.dp)
-        )
+        Spacer(modifier = Modifier.height(24.dp))
     }
 }
