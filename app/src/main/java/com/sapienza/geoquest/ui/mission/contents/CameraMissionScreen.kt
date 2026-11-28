@@ -49,10 +49,6 @@ fun CameraMissionScreen(
         mutableStateOf<ImageCapture?>(null)
     }
 
-    /*
-     * Serve per evitare di chiamare onError più volte
-     * durante una eventuale ricomposizione.
-     */
     var cameraInitialized by remember {
         mutableStateOf(false)
     }
@@ -171,15 +167,6 @@ fun CameraMissionScreen(
                             "Photo size=${photo.length()} bytes"
                         )
 
-                        /*
-                         * PhotoMissionContent farà:
-                         *
-                         * 1. uploadPhoto()
-                         * 2. onBack()
-                         *
-                         * Il ViewModel continua il lavoro anche
-                         * dopo che questa schermata viene distrutta.
-                         */
                         onPhotoTaken(photo)
                     },
 
@@ -217,9 +204,6 @@ fun CameraMissionScreen(
         }
     }
 
-    /*
-     * Inizializzazione CameraX.
-     */
     LaunchedEffect(
         previewView,
         lifecycleOwner
@@ -240,11 +224,6 @@ fun CameraMissionScreen(
 
         try {
 
-            /*
-             * NON sovrascriviamo cameraProvider.
-             *
-             * Questo è il ProcessCameraProvider di CameraX.
-             */
             val processCameraProvider =
                 cameraProvider.getCameraProvider()
 
@@ -254,14 +233,8 @@ fun CameraMissionScreen(
             val capture =
                 cameraProvider.createImageCapture()
 
-            /*
-             * Rimuove eventuali use case precedenti.
-             */
             processCameraProvider.unbindAll()
 
-            /*
-             * Collega Preview + ImageCapture al lifecycle.
-             */
             processCameraProvider.bindToLifecycle(
                 lifecycleOwner,
                 CameraSelector.DEFAULT_BACK_CAMERA,
@@ -294,11 +267,6 @@ fun CameraMissionScreen(
         }
     }
 
-    /*
-     * Quando la schermata viene rimossa dalla composizione:
-     *
-     * CameraX viene immediatamente rilasciata.
-     */
     DisposableEffect(lifecycleOwner) {
 
         onDispose {

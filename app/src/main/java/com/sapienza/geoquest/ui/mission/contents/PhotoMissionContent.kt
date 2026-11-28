@@ -78,12 +78,6 @@ fun PhotoMissionContent(
                 "Size=${file.length()} bytes"
             )
 
-            /*
-             * Parte immediatamente l'upload.
-             *
-             * uploadPhoto() usa viewModelScope, quindi
-             * continua anche dopo onBack().
-             */
             viewModel.uploadPhoto(
                 missionId = mission.id,
                 file = file
@@ -94,12 +88,6 @@ fun PhotoMissionContent(
                 "Upload started"
             )
 
-            /*
-             * TORNIAMO SUBITO ALLA SCHERMATA PRECEDENTE.
-             *
-             * La camera viene quindi distrutta e il
-             * DisposableEffect esegue unbindAll().
-             */
             Log.d(
                 "GeoQuestCamera",
                 "Leaving camera immediately"

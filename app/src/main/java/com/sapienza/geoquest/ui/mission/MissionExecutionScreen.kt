@@ -68,9 +68,6 @@ fun MissionExecutionScreen(
             it.id == missionId
         }
 
-    /*
-     * Load missions if they are not already available.
-     */
     LaunchedEffect(missionId) {
 
         if (missions.isEmpty()) {
@@ -78,9 +75,6 @@ fun MissionExecutionScreen(
         }
     }
 
-    /*
-     * Start the mission once it has been loaded.
-     */
     LaunchedEffect(
         missionId,
         mission?.type
@@ -113,9 +107,6 @@ fun MissionExecutionScreen(
         }
     }
 
-    /*
-     * Generic mission error.
-     */
     if (error != null) {
 
         AlertDialog(
@@ -146,14 +137,6 @@ fun MissionExecutionScreen(
         )
     }
 
-    /*
-     * Non-photo missions can still use the normal
-     * "Mission completed" dialog.
-     *
-     * For PHOTO the camera is closed first and the
-     * shared ViewModel keeps running the upload/AI
-     * verification after this screen is popped.
-     */
     if (completed) {
 
         AlertDialog(

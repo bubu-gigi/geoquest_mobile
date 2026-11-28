@@ -22,7 +22,6 @@ import com.sapienza.geoquest.viewmodel.AuthViewModel
 import com.sapienza.geoquest.viewmodel.MissionViewModel
 
 object Routes {
-
     const val WELCOME = "welcome"
     const val LOGIN = "login"
     const val REGISTER = "register"
@@ -52,13 +51,6 @@ fun GeoQuestNavHost() {
         navController = navController,
         startDestination = startDestination
     ) {
-
-        /*
-         * ------------------------------------------------
-         * WELCOME
-         * ------------------------------------------------
-         */
-
         composable(
             route = Routes.WELCOME
         ) {
@@ -77,12 +69,6 @@ fun GeoQuestNavHost() {
                 }
             )
         }
-
-        /*
-         * ------------------------------------------------
-         * LOGIN
-         * ------------------------------------------------
-         */
 
         composable(
             route = Routes.LOGIN
@@ -111,12 +97,6 @@ fun GeoQuestNavHost() {
             )
         }
 
-        /*
-         * ------------------------------------------------
-         * REGISTER
-         * ------------------------------------------------
-         */
-
         composable(
             route = Routes.REGISTER
         ) {
@@ -142,12 +122,6 @@ fun GeoQuestNavHost() {
             )
         }
 
-        /*
-         * ------------------------------------------------
-         * PROFILE
-         * ------------------------------------------------
-         */
-
         composable(
             route = Routes.PROFILE
         ) {
@@ -158,12 +132,6 @@ fun GeoQuestNavHost() {
                 }
             )
         }
-
-        /*
-         * ------------------------------------------------
-         * LEADERBOARD
-         * ------------------------------------------------
-         */
 
         composable(
             route = Routes.LEADERBOARD
@@ -176,19 +144,6 @@ fun GeoQuestNavHost() {
             )
         }
 
-        /*
-         * ------------------------------------------------
-         * MISSIONS
-         * ------------------------------------------------
-         *
-         * IMPORTANT:
-         *
-         * This ViewModel is scoped to the MISSIONS
-         * NavBackStackEntry.
-         *
-         * Detail + Execution will reuse this exact
-         * same ViewModel.
-         */
         composable(
             route = Routes.MISSIONS
         ) {
@@ -239,12 +194,6 @@ fun GeoQuestNavHost() {
             )
         }
 
-        /*
-         * ------------------------------------------------
-         * MISSION DETAIL
-         * ------------------------------------------------
-         */
-
         composable(
             route = Routes.MISSION_DETAIL,
 
@@ -260,13 +209,6 @@ fun GeoQuestNavHost() {
                     ?.getLong("missionId")
                     ?: return@composable
 
-            /*
-             * IMPORTANT:
-             *
-             * Get the ViewModel belonging to the
-             * MISSIONS destination, NOT this Detail
-             * destination.
-             */
             val missionsBackStackEntry =
                 navController.getBackStackEntry(
                     Routes.MISSIONS
@@ -295,12 +237,6 @@ fun GeoQuestNavHost() {
             )
         }
 
-        /*
-         * ------------------------------------------------
-         * MISSION EXECUTION
-         * ------------------------------------------------
-         */
-
         composable(
             route = Routes.MISSION_EXECUTION,
 
@@ -316,9 +252,6 @@ fun GeoQuestNavHost() {
                     ?.getLong("missionId")
                     ?: return@composable
 
-            /*
-             * SAME ViewModel used by Detail.
-             */
             val missionsBackStackEntry =
                 navController.getBackStackEntry(
                     Routes.MISSIONS
